@@ -35,12 +35,15 @@ COMMENTS = ""   # e.g. "baseline, tank at rest, no turbulence grid"
 
 # --- Arm setup ---------------------------------------------------------
 ARM_IP     = "192.168.1.235"
-TCP_OFFSET = [0, 0, 200, 0, 0, -151.8]
-BASE_POSE  = [525.0, 0.0, -100.0, 180.0, 0.0, 0]
+TCP_OFFSET = [0, 0, 230, 0, 0, -70]
+BASE_POSE  = [525.0, 0.0, -250.0, 180.0, 0.0, 0.0]
 
 # --- Sensor setup ------------------------------------------------------
 CAL_FILE     = "FT75200/FT75200.cal"
 DAQ_CHANNELS = "Dev1/ai0:5"
+
+# --- Motion / timing ---------------------------------------------------
+FLUME_SETTING = 4000         # pump controller reading (Hz * 100), 0-4000. NOT m/s.
 
 # --- Motion / timing ---------------------------------------------------
 SPEED           = 1000    # mm/s  (point-to-point moves only)
@@ -155,6 +158,7 @@ def main():
             "rate_hz":          RATE_HZ,
             "log_rate_hz":      LOG_RATE_HZ,
             "measure_rate_hz":  MEASURE_RATE_HZ,
+            "flume_setting":    FLUME_SETTING,
         },
         name_tags={
             "f":  REF_FREQ_HZ,   # frequency  (Hz)
@@ -162,6 +166,7 @@ def main():
             "p":  pitch_amp,     # pitch amplitude (deg)
             "ph": phase_off,     # phase offset (deg)
             "n":  N_CYCLES,      # number of cycles
+            "fl": FLUME_SETTING  # flume speed setting
         },
         comments=COMMENTS,
         config={
@@ -202,7 +207,7 @@ def main():
 
         # --- Sensor setup ---
         sensor.connect()
-        sensor.zero()
+        # sensor.zero()
         sensor.start_streaming()
 
         # --- Trajectory ---
